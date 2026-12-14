@@ -914,17 +914,17 @@
 
     const RODS = [
       { id: 'bamboo', name: '竹製新手竿', price: 0, reelPower: 1.0, tensionCap: 1.0, coolRate: 1.0, rareBonus: 0, desc: '輕巧順手的新手竹竿，適合練習紅白線節奏。' },
-      { id: 'hawthorn', name: '山楂木釣竿', price: 120, reelPower: 1.25, tensionCap: 1.2, coolRate: 1.25, rareBonus: 0.08, desc: '彈性極佳的實木竿，收線變快、張力降溫更順。' },
-      { id: 'steel', name: '藍鋼海釣竿', price: 380, reelPower: 1.5, tensionCap: 1.45, coolRate: 1.45, rareBonus: 0.16, desc: '專為猛烈拉扯打造，面對史詩大魚也穩如泰山。' },
-      { id: 'mythril', name: '曜金秘銀竿', price: 900, reelPower: 1.8, tensionCap: 1.75, coolRate: 1.7, rareBonus: 0.28, desc: '閃耀微光的秘銀竿，更容易吸引大魚影上鉤。' },
-      { id: 'starweaver', name: '星織幻光竿', price: 2000, reelPower: 2.2, tensionCap: 2.1, coolRate: 2.0, rareBonus: 0.45, desc: '傳說級星光釣竿，大幅提升閃光魚與傳奇魚現身率！' }
+      { id: 'hawthorn', name: '山楂木釣竿', price: 350, reelPower: 1.25, tensionCap: 1.2, coolRate: 1.25, rareBonus: 0.08, desc: '彈性極佳的實木竿，收線變快、張力降溫更順。' },
+      { id: 'steel', name: '藍鋼海釣竿', price: 1200, reelPower: 1.5, tensionCap: 1.45, coolRate: 1.45, rareBonus: 0.16, desc: '專為猛烈拉扯打造，面對史詩大魚也穩如泰山。' },
+      { id: 'mythril', name: '曜金秘銀竿', price: 3500, reelPower: 1.8, tensionCap: 1.75, coolRate: 1.7, rareBonus: 0.28, desc: '閃耀微光的秘銀竿，更容易吸引大魚影上鉤。' },
+      { id: 'starweaver', name: '星織幻光竿', price: 8800, reelPower: 2.2, tensionCap: 2.1, coolRate: 2.0, rareBonus: 0.45, desc: '傳說級星光釣竿，大幅提升閃光魚與傳奇魚現身率！' }
     ];
 
     const BAITS = [
       { id: 'none', name: '免費素鉤', price: 0, pack: 0, infinite: true, biteSpeed: 1.0, rareBonus: 0, shinyBonus: 0 },
-      { id: 'worm', name: '鮮活紅蚯蚓', price: 20, pack: 5, biteSpeed: 1.45, rareBonus: 0.12, shinyBonus: 0.03, desc: '咬鉤速度明顯變快，更容易引來非凡與稀有魚。' },
-      { id: 'shrimp', name: '秘製蝦仁餌', price: 55, pack: 5, biteSpeed: 1.7, rareBonus: 0.28, shinyBonus: 0.07, desc: '香氣撲鼻，專門吸引大型魚影與史詩魚種。' },
-      { id: 'stardust', name: '星塵金光餌', price: 140, pack: 5, biteSpeed: 2.0, rareBonus: 0.45, shinyBonus: 0.22, desc: '灑落微光的夢幻魚餌，✨閃光魚與傳奇大魚最愛！' }
+      { id: 'worm', name: '鮮活紅蚯蚓', price: 45, pack: 5, biteSpeed: 1.45, rareBonus: 0.12, shinyBonus: 0.03, desc: '咬鉤速度明顯變快，更容易引來非凡與稀有魚。' },
+      { id: 'shrimp', name: '秘製蝦仁餌', price: 140, pack: 5, biteSpeed: 1.7, rareBonus: 0.28, shinyBonus: 0.07, desc: '香氣撲鼻，專門吸引大型魚影與史詩魚種。' },
+      { id: 'stardust', name: '星塵金光餌', price: 360, pack: 5, biteSpeed: 2.0, rareBonus: 0.45, shinyBonus: 0.22, desc: '灑落微光的夢幻魚餌，✨閃光魚與傳奇大魚最愛！' }
     ];
 
     // 20 Fish Species (16 classic + 4 Special Zone / Multi-spot exclusives)
@@ -1178,22 +1178,60 @@
     addBox(worldGroup, 3.6, 2.0, 3.6, 0, 4.2, -20, matSakura, 0xf472b6);
 
     // 3) Shipwreck Reef (East)
-    addBox(worldGroup, 8, 2.4, 8, 18, 0.4, -6, matRock);
-    addBox(worldGroup, 6, 1.4, 5, 16, 0.9, -6, matSand);
-    // Shipwreck hull tilted
-    const hull = addBox(worldGroup, 6, 1.6, 2.6, 13, 0.5, -1, matWood, 0xf59e0b);
+    addBox(worldGroup, 8, 2.36, 8, 18, 0.38, -6, matRock);
+    addBox(worldGroup, 5.6, 1.48, 4.6, 16, 0.92, -6, matSand);
+    // Shipwreck hull tilted cleanly in water beside the reef
+    const hull = addBox(worldGroup, 5.6, 1.6, 2.5, 11.2, 0.48, -1.6, matWood, 0xf59e0b);
     hull.rotation.z = 0.28; hull.rotation.y = 0.4;
-    addBox(worldGroup, 0.4, 4.5, 0.4, 13, 2.4, -1, matWood);
+    addBox(worldGroup, 0.4, 4.5, 0.4, 11.2, 2.4, -1.6, matWood);
 
-    // 4) Lighthouse Cliff (South)
+    // 4) Lighthouse Cliff (South) — Dongju Island White Cylindrical Lighthouse
     addBox(worldGroup, 11, 2.6, 9, 2, 0.5, 20, matRock);
-    addBox(worldGroup, 2.6, 2.2, 2.6, 5.5, 2.8, 21, new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
-    addBox(worldGroup, 2.7, 1.4, 2.7, 5.5, 4.6, 21, new THREE.MeshLambertMaterial({ color: 0xef4444 }));
-    addBox(worldGroup, 2.6, 1.6, 2.6, 5.5, 6.1, 21, new THREE.MeshLambertMaterial({ color: 0xf8fafc }));
-    const lanternMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
-    addBox(worldGroup, 1.8, 1.4, 1.8, 5.5, 7.6, 21, lanternMat);
-    const lighthouseBeam = new THREE.PointLight(0xfde047, 0, 28);
-    lighthouseBeam.position.set(5.5, 7.6, 21);
+    const lhGroup = new THREE.Group();
+    lhGroup.position.set(5.5, 1.8, 21);
+    const lhWhiteMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc, emissive: 0x334155, emissiveIntensity: 0.25 });
+    const lhDarkMat = new THREE.MeshLambertMaterial({ color: 0x1e293b, emissive: 0x0f172a, emissiveIntensity: 0.3 });
+    const lhGlassMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.9 });
+
+    function addCyl(parent, rt, rb, h, seg, y, mat, neonCol = 0x38bdf8) {
+      const geo = new THREE.CylinderGeometry(rt, rb, h, seg);
+      const m = new THREE.Mesh(geo, mat);
+      m.position.y = y;
+      if (neonCol) {
+        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: neonCol, transparent: true, opacity: 0.65 })));
+      }
+      parent.add(m);
+      return m;
+    }
+
+    // White cylindrical tower + base plinth + balcony gallery
+    addCyl(lhGroup, 1.55, 1.65, 0.7, 12, 0.35, lhWhiteMat, 0x38bdf8);
+    addCyl(lhGroup, 1.25, 1.45, 4.4, 12, 2.9, lhWhiteMat, 0x38bdf8);
+    // Small recessed windows on the tower
+    addBox(lhGroup, 0.36, 0.55, 0.2, 0, 2.1, -1.32, lhDarkMat, 0x94a3b8);
+    addBox(lhGroup, 0.36, 0.55, 0.2, 0, 3.6, -1.24, lhDarkMat, 0x94a3b8);
+    // Balcony & railing ring
+    addCyl(lhGroup, 1.55, 1.45, 0.32, 12, 5.25, lhWhiteMat, 0x7dd3fc);
+    addCyl(lhGroup, 1.52, 1.52, 0.38, 12, 5.6, new THREE.MeshBasicMaterial({ color: 0xe2e8f0, wireframe: true }), 0x7dd3fc);
+    // Glowing Lantern Room + Black Dome + Spire
+    addCyl(lhGroup, 1.05, 1.05, 1.25, 10, 6.05, lhGlassMat, 0xfde047);
+    addCyl(lhGroup, 0.25, 1.18, 0.85, 10, 7.1, lhDarkMat, 0x38bdf8);
+    addCyl(lhGroup, 0.04, 0.08, 0.75, 6, 7.85, lhDarkMat, 0xfde047);
+
+    // Sweeping light cone for dusk/night
+    const beamPivot = new THREE.Group();
+    beamPivot.position.set(0, 6.05, 0);
+    const beamConeGeo = new THREE.ConeGeometry(2.6, 16, 12, 1, true);
+    beamConeGeo.translate(0, -8, 0);
+    beamConeGeo.rotateX(Math.PI / 2);
+    const beamConeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false });
+    const beamCone = new THREE.Mesh(beamConeGeo, beamConeMat);
+    beamPivot.add(beamCone);
+    lhGroup.add(beamPivot);
+
+    worldGroup.add(lhGroup);
+    const lighthouseBeam = new THREE.PointLight(0xfde047, 0, 30);
+    lighthouseBeam.position.set(5.5, 7.85, 21);
     worldGroup.add(lighthouseBeam);
 
     // 5) Connecting NEON Wooden Bridges between all 4 islands!
@@ -1218,7 +1256,7 @@
       [-11.5, -0.5, -22.2, -13.8, 1.45], // Sakura island
       [-6.8, -1.2, -15.8, -13.2, 1.52],  // Sakura pier
       [14.2, 21.6, -9.6, -2.4, 1.62],    // Shipwreck rock
-      [13.2, 18.8, -8.3, -3.7, 1.62],    // Shipwreck sand
+      [13.2, 18.8, -8.3, -3.7, 1.68],    // Shipwreck sand
       [-3.2, 7.2, 15.8, 24.2, 1.82],     // Lighthouse cliff
       // Connecting Boardwalk Bridges
       [-17.2, -14.8, -16.2, 0.5, 1.52],  // West-North
@@ -1231,11 +1269,24 @@
       [-18.7, -16.3, 4.0, 19.8, 1.52]    // South-West turn
     ];
 
+    const SOLID_PROPS = [
+      [-22.8, -21.2, -1.8, -0.2], // Pine tree trunk
+      [-9.8, -8.2, -18.8, -17.2], // Sakura trunk 1
+      [-0.8, 0.8, -20.8, -19.2],  // Sakura trunk 2
+      [3.9, 7.1, 19.4, 22.6]      // Lighthouse tower
+    ];
+
     function getWalkableY(x, z) {
-      for (const [x1, x2, z1, z2, y] of WALK_ZONES) {
-        if (x >= x1 && x <= x2 && z >= z1 && z <= z2) return y;
+      for (const [bx1, bx2, bz1, bz2] of SOLID_PROPS) {
+        if (x >= bx1 && x <= bx2 && z >= bz1 && z <= bz2) return null;
       }
-      return null;
+      let bestY = null;
+      for (const [x1, x2, z1, z2, y] of WALK_ZONES) {
+        if (x >= x1 && x <= x2 && z >= z1 && z <= z2) {
+          if (bestY === null || y > bestY) bestY = y;
+        }
+      }
+      return bestY;
     }
 
     // Pixel Clouds in 3D Sky
@@ -1338,6 +1389,9 @@
       nibbleCooldown: 0,
       reelProgress: 26,
       tension: 12,
+      lastTapTime: 0,
+      prevRawTap: 0,
+      tapIntervals: [],
       fishSurge: false,
       surgeTimer: 1.5,
       reelAudioCd: 0,
@@ -1541,6 +1595,9 @@
       world.phase = 'reeling';
       world.reelProgress = 26;
       world.tension = 14;
+      world.lastTapTime = 0;
+      world.prevRawTap = 0;
+      world.tapIntervals = [];
       world.fishSurge = false;
       world.surgeTimer = 1.4 + Math.random() * 1.1;
       world.activeShadow.state = 'hooked';
@@ -1554,6 +1611,35 @@
       if (world.phase !== 'reeling') return;
       const rod = getRod();
       const sp = world.activeShadow.species;
+      const now = performance.now();
+
+      // Detect robotic / ultra-high-frequency auto-clicker macros
+      if (world.prevRawTap > 0) {
+        const rawDiff = now - world.prevRawTap;
+        world.tapIntervals.push(rawDiff);
+        if (world.tapIntervals.length > 6) world.tapIntervals.shift();
+        if (world.tapIntervals.length >= 5) {
+          const fastCount = world.tapIntervals.filter(d => d < 45).length;
+          const maxD = Math.max(...world.tapIntervals);
+          const minD = Math.min(...world.tapIntervals);
+          if (fastCount >= 4 || (maxD < 220 && (maxD - minD) < 3.5)) {
+            failSnap('⚠️ 偵測到異常連點器節奏，釣線過熱斷裂！');
+            return;
+          }
+        }
+      }
+      world.prevRawTap = now;
+
+      // Cooldown cap (~6.4 taps/sec): excess clicks add tension without progress
+      if (now - world.lastTapTime < 155) {
+        world.tension = Math.min(100, world.tension + (world.fishSurge ? 12 : 7) / rod.tensionCap);
+        if (world.tension >= 100) {
+          failSnap('💥 點擊過快導致釣線過熱斷裂！');
+        }
+        return;
+      }
+      world.lastTapTime = now;
+
       if (world.fishSurge) {
         world.reelProgress = Math.min(100, world.reelProgress + 2.4 * rod.reelPower / Math.sqrt(sp.diff));
         world.tension = Math.min(96, world.tension + 3.2 / rod.tensionCap);
@@ -1654,7 +1740,9 @@
       sunLight.intensity = sunInt;
       sunLight.position.set(Math.max(-40, sx), Math.max(8, sy), -15);
       waterMat.color.setHex(watHex);
-      lighthouseBeam.intensity = isNight || tm.id === 'dusk' ? 2.2 : 0;
+      lighthouseBeam.intensity = isNight || tm.id === 'dusk' ? 2.4 : 0;
+      beamCone.visible = isNight || tm.id === 'dusk';
+      beamPivot.rotation.y += dt * 0.65;
 
       // Update Clock text
       document.getElementById('timeToggleBtn').innerHTML = `${tm.icon} <span id="timeDisplay">${tm.label} ${tm.clock}</span>`;
@@ -1714,6 +1802,10 @@
       // WASD Free Movement when idle
       const moveForward = (world.keys.w ? 1 : 0) - (world.keys.s ? 1 : 0);
       const moveRight = (world.keys.d ? 1 : 0) - (world.keys.a ? 1 : 0);
+      if (world.phase === 'idle' && moveForward === 0 && moveRight === 0) {
+        const gy = getWalkableY(anglerGroup.position.x, anglerGroup.position.z);
+        if (gy !== null) anglerGroup.position.y = gy;
+      }
       if (world.phase === 'idle' && (moveForward !== 0 || moveRight !== 0)) {
         const camDir = new THREE.Vector3();
         camera.getWorldDirection(camDir);
@@ -1730,21 +1822,30 @@
         const nx = anglerGroup.position.x + moveVec.x;
         const nz = anglerGroup.position.z + moveVec.z;
         const yBoth = getWalkableY(nx, nz);
+        let groundY = getWalkableY(anglerGroup.position.x, anglerGroup.position.z);
         if (yBoth !== null) {
           anglerGroup.position.set(nx, yBoth, nz);
+          groundY = yBoth;
         } else {
           const yX = getWalkableY(nx, anglerGroup.position.z);
-          if (yX !== null) anglerGroup.position.set(nx, yX, anglerGroup.position.z);
-          else {
+          if (yX !== null) {
+            anglerGroup.position.set(nx, yX, anglerGroup.position.z);
+            groundY = yX;
+          } else {
             const yZ = getWalkableY(anglerGroup.position.x, nz);
-            if (yZ !== null) anglerGroup.position.set(anglerGroup.position.x, yZ, nz);
+            if (yZ !== null) {
+              anglerGroup.position.set(anglerGroup.position.x, yZ, nz);
+              groundY = yZ;
+            }
           }
         }
 
-        // Face walk direction + cute bobbing animation
+        // Face walk direction + cute bobbing animation (always anchored to groundY!)
         anglerGroup.rotation.y = Math.atan2(moveVec.x, moveVec.z);
         world.walkAnim += dt * 14;
-        anglerGroup.position.y += Math.abs(Math.sin(world.walkAnim)) * 0.16;
+        if (groundY !== null) {
+          anglerGroup.position.y = groundY + Math.abs(Math.sin(world.walkAnim)) * 0.14;
+        }
 
         // Auto-detect nearest fishing spot as player walks across bridges!
         let nearest = state.spotId, bestD = Infinity;
