@@ -1359,7 +1359,7 @@
 
   <script>
   (() => {
-    const GAME_VERSION = '3.4.0';
+    const GAME_VERSION = '3.4.1';
     // =========================================================
     // 1. AUDIO ENGINE (Web Audio 8-bit Cozy Synth)
     // =========================================================
@@ -1631,7 +1631,9 @@
     // =========================================================
     // 4. PERSISTENT STATE
     // =========================================================
-    const SAVE_KEY = 'starlight_pixel_fishing_2d3d_v2';
+    const SOLO_SAVE_KEY = 'starlight_pixel_fishing_2d3d_v2';
+    const COOP_SAVE_KEY = 'starlight_pixel_fishing_coop_v1';
+    let activeSaveKey = SOLO_SAVE_KEY;
 
     let state = {
       gold: 50,
@@ -1681,12 +1683,15 @@
       };
     }
 
-    function loadSave() {
+    function loadSave(key = SOLO_SAVE_KEY) {
+      activeSaveKey = key;
+      state = createFreshState();
       try {
-        const raw = localStorage.getItem(SAVE_KEY);
+        const raw = localStorage.getItem(key);
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...createFreshState(), ...parsed };
+          if (key === SOLO_SAVE_KEY) state.peakPlayers = 1; // Ensure solo save always stays 1-player tier
           if (!state.donatedTiers) {
             state.donatedTiers = { common: 0, uncommon: 0, rare: 0, epic: 0, legendary: 0, shiny: 0 };
           }
@@ -1710,7 +1715,7 @@
     }
 
     function saveGame() {
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(activeSaveKey, JSON.stringify(state)); } catch (e) {}
     }
 
     loadSave();
@@ -3255,7 +3260,7 @@
       resetBtn.className = 'btn btn-danger';
       resetBtn.textContent = '重置存檔';
       resetBtn.addEventListener('click', () => {
-        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        try { localStorage.removeItem(activeSaveKey); } catch (e) {}
         state = createFreshState();
         saveGame();
         selectSpot('pier'); updateTopHud(); renderBaitSelector(); clearNonHookedShadows();
@@ -3505,6 +3510,12 @@
     let pendingCharId = state.characterId || 'doctor';
 
     function openTitleScreen() {
+      if (P2P.role === 'solo' && activeSaveKey !== SOLO_SAVE_KEY) {
+        loadSave(SOLO_SAVE_KEY);
+        rebuildAnglerModel(state.characterId);
+        updateTopHud();
+        renderBaitSelector();
+      }
       document.getElementById('titleScreen').classList.add('open');
       const hasSave = state.totalCaught > 0 || state.hasSeenIntro || state.gold > 50 || state.planeFund > 0;
       const contBtn = document.getElementById('continueGameBtn');
@@ -4254,61 +4265,47 @@
       }
     }
 
-    function launchCoopSession(isFresh) {
+    function launchCoopSession() {
       world.coopDeparted = true;
       closeModal();
       const keepChar = state.characterId || 'doctor';
-      const totalNow = Math.max(1, 1 + Object.keys(P2P.remotes).length);
-      if (isFresh) {
-        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-        state = createFreshState();
-        state.characterId = keepChar;
-        state.peakPlayers = totalNow;
-        saveGame();
-        rebuildAnglerModel(state.characterId);
-        const spot = getSpot();
-        anglerGroup.position.set(spot.anglerPos.x, spot.anglerPos.y, spot.anglerPos.z);
-        anglerGroup.lookAt(spot.waterCenter.x, spot.anglerPos.y, spot.waterCenter.z);
-        renderSpotTabs();
-        updateTopHud();
-        renderBaitSelector();
-        if (P2P.role === 'host') P2P.syncCoopToClients();
-        openComic();
-      } else {
-        state.peakPlayers = Math.max(state.peakPlayers || 1, totalNow);
-        saveGame();
-        if (P2P.role === 'host') P2P.syncCoopToClients();
-        enterGameWorld();
-      }
+      const totalNow = Math.max(2, 1 + Object.keys(P2P.remotes).length);
+      // Strictly isolate multiplayer on COOP_SAVE_KEY so SOLO_SAVE_KEY is NEVER touched or corrupted!
+      activeSaveKey = COOP_SAVE_KEY;
+      try { localStorage.removeItem(COOP_SAVE_KEY); } catch (e) {}
+      state = createFreshState();
+      state.characterId = keepChar;
+      state.peakPlayers = totalNow;
+      saveGame();
+      rebuildAnglerModel(state.characterId);
+      const spot = getSpot();
+      anglerGroup.position.set(spot.anglerPos.x, spot.anglerPos.y, spot.anglerPos.z);
+      anglerGroup.lookAt(spot.waterCenter.x, spot.anglerPos.y, spot.waterCenter.z);
+      renderSpotTabs();
+      updateTopHud();
+      renderBaitSelector();
+      if (P2P.role === 'host') P2P.syncCoopToClients();
+      openComic();
       AudioSys.catchSuccess(false);
-      showBroadcast(`🚀 聯機小隊出發！（${totalNow} 人同島共築魚飛機）`);
+      showBroadcast(`🚀 聯機新檔開局！（${totalNow} 人同島共築魚飛機，單人存檔已安全保留）`);
     }
 
     function renderCoopEntryModal(body) {
-      const hasSave = state.totalCaught > 0 || state.hasSeenIntro || state.gold > 50 || state.planeFund > 0;
       body.innerHTML = `
-        <div style="background:#0c4a6e;border:2px solid #38bdf8;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#e0f2fe;line-height:1.6;">
+        <div style="background:#0c4a6e;border:2px solid #38bdf8;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:#e0f2fe;line-height:1.6;">
           <strong>🌐 聯機房間（2～4 人先組隊再出發）</strong><br/>
-          選擇模式後會進入組隊大廳：建立或加入 4 位數房號、挑好不重複的角色，等隊友集合完畢後再由房主按下「全員出發」正式進島！
+          建立或加入 4 位數房號、挑好不重複的角色，等隊友集合完畢後再由房主按下「全員出發」正式進島！
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <button class="btn btn-gold title-btn-lg" id="coopNewGameBtn" style="width:100%;">✨ 新遊戲（前往組隊房間）</button>
-          ${hasSave ? '<button class="btn btn-primary title-btn-lg" id="coopContinueBtn" style="width:100%;">🎣 帶現有存檔進入組隊房間</button>' : ''}
+        <div style="background:#122b26;border:1.5px solid #34d399;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#a7f3d0;line-height:1.5;">
+          🛡️ <strong>單人與聯機存檔完全分離：</strong>聯機模式一律開啟獨立的聯機新檔，<strong>絕對不會覆蓋、損壞或影響你原本的單人存檔</strong>！
         </div>
+        <button class="btn btn-gold title-btn-lg" id="coopNewGameBtn" style="width:100%;">✨ 開啟聯機新遊戲（前往組隊房間）</button>
       `;
       body.querySelector('#coopNewGameBtn').addEventListener('click', () => {
         world.coopLobbyFresh = true;
         world.coopDeparted = false;
         openModal('🌐 聯機組隊房間（2～4 人）', renderMultiplayerModal);
       });
-      const cont = body.querySelector('#coopContinueBtn');
-      if (cont) {
-        cont.addEventListener('click', () => {
-          world.coopLobbyFresh = false;
-          world.coopDeparted = false;
-          openModal('🌐 聯機組隊房間（2～4 人）', renderMultiplayerModal);
-        });
-      }
     }
 
     function renderMultiplayerModal(body) {
@@ -4434,8 +4431,19 @@
       } else {
         body.querySelector('#mpLeaveBtn').addEventListener('click', () => {
           P2P.disconnect();
-          showToast('已離開多人房間，切回單人模式。');
-          renderMultiplayerModal(body);
+          world.coopDeparted = false;
+          if (activeSaveKey === COOP_SAVE_KEY) {
+            loadSave(SOLO_SAVE_KEY);
+            rebuildAnglerModel(state.characterId);
+            updateTopHud();
+            renderBaitSelector();
+            closeModal();
+            openTitleScreen();
+            showToast('已離開聯機房間，並安全切回你的單人存檔！');
+          } else {
+            showToast('已離開多人房間。');
+            renderMultiplayerModal(body);
+          }
         });
       }
     }
@@ -4527,7 +4535,8 @@
     }
 
     function startFreshNewGame() {
-      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      activeSaveKey = SOLO_SAVE_KEY;
+      try { localStorage.removeItem(SOLO_SAVE_KEY); } catch (e) {}
       state = createFreshState();
       saveGame();
       world.gameStarted = false;
